@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { contact, megaGroups, serviceHref, services } from "@/lib/content";
 import { useChat } from "./chat-context";
 import { Logo } from "./logo";
@@ -19,15 +19,41 @@ const NAV = [
 
 const MOBILE_COMPANY = [...NAV, ["Careers", "/careers"], ["News & Insights", "/news"], ["FAQ", "/faq"]] as const;
 
-const navLink = "flex h-10 items-center rounded px-3 text-[15px] font-medium text-ink no-underline hover:bg-grey-100 hover:text-ink";
-const activeLink = "bg-grey-100 shadow-[inset_0_-2px_0_var(--color-green-500)]";
+const navItem = "flex h-9 items-center rounded px-2.5 text-[14.5px] font-semibold whitespace-nowrap no-underline transition-colors duration-150 min-[1360px]:px-3.5";
+const navLink = `${navItem} text-green-800 hover:bg-green-200 hover:text-ink`;
+const activeLink = `${navItem} bg-green-800 text-white hover:text-white`;
+
+/** Phone icon that shows SAFETAG's number, as a call link, when pressed. */
+function PhoneReveal({ className = "", numberClass }: { className?: string; numberClass?: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={`items-center gap-3 ${className}`}>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Hide phone number" : "Show phone number"}
+        aria-expanded={open}
+        aria-controls={id}
+        className="flex size-11 flex-none cursor-pointer items-center justify-center rounded border border-green-200 bg-green-50 text-green-800 hover:bg-green-200"
+      >
+        <Phone className="size-[18px]" />
+      </button>
+      <span id={id} hidden={!open} className={numberClass}>
+        <a href={contact.phoneHref} className="font-mono text-sm font-medium whitespace-nowrap text-ink no-underline hover:text-green-700">
+          {contact.phone}
+        </a>
+      </span>
+    </div>
+  );
+}
 
 function NavLinks({ onEnter }: { onEnter: () => void }) {
   const path = usePathname();
   return NAV.map(([label, href]) => {
     const on = path === href || path.startsWith(`${href}/`);
     return (
-      <Link key={label} href={href} aria-current={on ? "page" : undefined} className={`${navLink} ${on ? activeLink : ""}`} onMouseEnter={onEnter}>
+      <Link key={label} href={href} aria-current={on ? "page" : undefined} className={on ? activeLink : navLink} onMouseEnter={onEnter}>
         {label}
       </Link>
     );
@@ -85,14 +111,14 @@ export function SiteHeader() {
         <Link href="/" aria-label="SAFETAG home" className="flex flex-none" onClick={closeAll}>
           <Logo className="h-[38px] w-auto" />
         </Link>
-        <nav aria-label="Primary" className="hidden flex-1 items-center gap-0.5 min-[1180px]:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-0.5 rounded-md border border-green-200 bg-green-50 p-1 min-[1180px]:flex">
           <button
             type="button"
             onMouseEnter={() => setMega(true)}
             onClick={() => setMega(!mega)}
             aria-expanded={mega}
             aria-controls="mega"
-            className="flex h-10 cursor-pointer items-center gap-1.5 rounded border-0 bg-transparent px-3 text-[15px] font-medium text-ink hover:bg-grey-100"
+            className={`${navLink} cursor-pointer gap-1.5 border-0 ${mega ? "bg-green-200" : "bg-transparent"}`}
           >
             Services
             <ChevronDown className="size-3.5 transition-transform duration-200" style={{ transform: `rotate(${mega ? 180 : 0}deg)` }} />
@@ -101,10 +127,12 @@ export function SiteHeader() {
             <NavLinks onEnter={() => mega && setMega(false)} />
           </Suspense>
         </nav>
-        <a href={contact.phoneHref} className="hidden font-mono text-sm font-medium whitespace-nowrap text-ink no-underline hover:text-green-700 min-[1180px]:inline">
-          {contact.phone}
-        </a>
         <div className="ms-auto flex items-center gap-2">
+          {/* Reversed so the button stays put: the number opens beside it, or under it where the menu leaves no room. */}
+          <PhoneReveal
+            className="relative hidden flex-row-reverse min-[1180px]:flex"
+            numberClass="max-[1359px]:absolute max-[1359px]:end-0 max-[1359px]:top-full max-[1359px]:mt-2 max-[1359px]:rounded max-[1359px]:border max-[1359px]:border-grey-200 max-[1359px]:bg-white max-[1359px]:px-4 max-[1359px]:py-3"
+          />
           <Link
             href="/request-a-quote"
             onClick={closeAll}
@@ -169,22 +197,20 @@ export function SiteHeader() {
 
       {nav && (
         <div id="drawer" className="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-auto overscroll-contain bg-white pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pl-[max(20px,env(safe-area-inset-left))] pr-[max(20px,env(safe-area-inset-right))] min-[1180px]:hidden">
-          <div className="label-mono py-3">SERVICES</div>
+          <div className="label-mono py-3 text-green-700">SERVICES</div>
           {services.map((s) => (
             <Link key={s.title} href={serviceHref(s)} onClick={closeAll} className="flex min-h-12 items-center gap-3 border-b border-grey-100 text-base font-medium text-ink no-underline">
               <s.icon className="size-5 flex-none text-green-700" />
               {s.title}
             </Link>
           ))}
-          <div className="label-mono pt-6 pb-3">COMPANY</div>
+          <div className="label-mono pt-6 pb-3 text-green-700">COMPANY</div>
           {MOBILE_COMPANY.map(([label, href]) => (
             <Link key={label} href={href} onClick={closeAll} className="flex min-h-12 items-center border-b border-grey-100 text-lg font-semibold text-ink no-underline">
               {label}
             </Link>
           ))}
-          <a href={contact.phoneHref} className="mt-5 font-mono text-base font-medium text-ink no-underline">
-            {contact.phone}
-          </a>
+          <PhoneReveal className="mt-5 flex" />
         </div>
       )}
     </header>

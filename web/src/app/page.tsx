@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main id="content">
       {/* The story container: the stage stays stuck until it ends after Certifications. */}
-      <div id="story" className="grid-paper relative">
+      <div id="story" className="reticle-paper relative">
         <StoryProvider>
           <StoryStage />
           <Hero />

@@ -175,12 +175,6 @@ export const whereLabel: Record<ServiceWhere, string> = {
   both: "In our labs or at your site",
 };
 
-export const heroFacts = [
-  { value: "ISO/IEC 17025", label: "Accredited laboratories", needsConfirmation: true },
-  { value: "LAB + ON-SITE", label: "Mobile calibration teams", needsConfirmation: false },
-  { value: "24/7", label: "Shutdown response", needsConfirmation: true },
-];
-
 export type Industry = { slug: string; title: string; description: string; icon: LucideIcon; needs: string[]; services: string[] };
 
 export const industries: Industry[] = [

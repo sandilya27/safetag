@@ -81,23 +81,34 @@ export function CalibrationReadout() {
   );
 }
 
+const DOCUMENT_TYPES = ["Certificate", "Report", "Letter", "Employee ID"];
+
 /**
- * Certificate lookup. Online verification is an optional phase (proposal §8), so until the
- * certificate system is connected the form validates the reference and routes it to SAFETAG.
+ * Document check. Online verification is an optional phase (proposal §8), so until a lookup
+ * system is connected the form only takes the reference and routes it to SAFETAG by email.
  */
 export function VerifyCertificateForm({ id = "verify" }: { id?: string }) {
+  const [type, setType] = useState(DOCUMENT_TYPES[0]);
   const [ref, setRef] = useState("");
   const [state, setState] = useState<"idle" | "empty" | "sent">("idle");
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     setState(ref.trim() ? "sent" : "empty");
   };
-  const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Certificate verification: ${ref.trim()}`)}`;
+  const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`${type} verification: ${ref.trim()}`)}`;
   return (
     <form id={id} onSubmit={onSubmit} noValidate className="flex min-w-[min(300px,100%)] flex-[0_1_380px] scroll-mt-28 flex-col gap-2">
-      <label htmlFor={`${id}-ref`} className="text-sm font-medium text-white">
-        Verify a SAFETAG certificate
+      <label htmlFor={`${id}-type`} className="text-sm font-medium">
+        Verify a SAFETAG document or employee ID
       </label>
+      <div className="relative">
+        <select id={`${id}-type`} value={type} onChange={(e) => setType(e.target.value)} className="h-12 w-full cursor-pointer appearance-none rounded border border-grey-500 bg-white ps-3.5 pe-10 text-[15px] text-ink">
+          {DOCUMENT_TYPES.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute end-3.5 top-4 size-4" />
+      </div>
       <div className="flex gap-2">
         <input
           id={`${id}-ref`}
@@ -106,20 +117,21 @@ export function VerifyCertificateForm({ id = "verify" }: { id?: string }) {
             setRef(e.target.value);
             if (state !== "idle") setState("idle");
           }}
-          placeholder="Certificate reference"
+          aria-label="Reference or ID number"
+          placeholder="Reference or ID number"
           autoComplete="off"
           aria-invalid={state === "empty"}
           aria-describedby={`${id}-status`}
-          className="h-12 min-w-0 flex-1 rounded border border-grey-500 bg-grey-900 px-3.5 font-mono text-[15px] text-white outline-none placeholder:text-grey-400 focus:border-green-500 focus:shadow-[0_0_0_3px_#145A32] aria-invalid:border-amber"
+          className="h-12 min-w-0 flex-1 rounded border border-grey-500 bg-white px-3.5 font-mono text-[15px] text-ink outline-none placeholder:text-grey-500 focus:border-green-700 focus:shadow-[0_0_0_3px_var(--color-green-200)] aria-invalid:border-[#b42318]"
         />
-        <button className="h-12 cursor-pointer rounded border-[1.5px] border-white bg-transparent px-[18px] text-[15px] font-semibold text-white hover:bg-grey-800 active:translate-y-px">Verify</button>
+        <button className="h-12 cursor-pointer rounded border-[1.5px] border-ink bg-white px-[18px] text-[15px] font-semibold text-ink hover:bg-grey-100 active:translate-y-px">Verify</button>
       </div>
-      <div id={`${id}-status`} aria-live="polite" className="min-h-5 text-[13.5px] leading-normal text-grey-300">
-        {state === "empty" && <span className="text-amber">Enter the reference printed on the certificate.</span>}
+      <div id={`${id}-status`} aria-live="polite" className="min-h-5 text-[13.5px] leading-normal text-grey-700">
+        {state === "empty" && <span className="font-medium text-[#b42318]">Enter the reference or ID number printed on it.</span>}
         {state === "sent" && (
           <span>
             Online lookup is not connected yet.{" "}
-            <a href={mail} className="font-semibold text-green-500 hover:text-white">
+            <a href={mail} className="font-semibold text-green-700 hover:text-ink">
               Email us the reference
             </a>{" "}
             and we will confirm it.

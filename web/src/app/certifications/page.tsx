@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Certifications & accreditations",
-  description: "SAFETAG accreditations and management system certifications, and how to verify a SAFETAG calibration or test certificate.",
+  description: "SAFETAG accreditations and management system certifications, and how to verify a SAFETAG certificate, report, letter or employee ID.",
   path: "/certifications",
 });
 
@@ -29,7 +29,7 @@ export default function CertificationsPage() {
         intro="The accreditations and certifications behind every SAFETAG report. Each body, scope and reference will be confirmed by SAFETAG before launch."
       />
 
-      <section data-surface="inverse" aria-labelledby="accreditations" className={`bg-ink py-16 text-white md:py-24 ${padX}`}>
+      <section aria-labelledby="accreditations" className={`border-b border-green-200 bg-green-50 py-16 md:py-24 ${padX}`}>
         <div className={`${container} flex flex-col gap-10`}>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <h2 id="accreditations" className={`${h2} max-w-[18ch]`}>

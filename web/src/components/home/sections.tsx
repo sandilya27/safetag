@@ -3,9 +3,10 @@
 // (`docked:`; `story:` targets both). Section heights in story modes (services 360vh / 300svh,
 // industries 130vh, labs 150vh, calibration 200vh) are what the scroll triggers rely on;
 // keep them in step with lib/scroll-timeline.ts.
+import { createElement } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { certifications, extraServices, heroFacts, industries, industryHref, labZones, serviceHref, services } from "@/lib/content";
+import { ArrowRight, Factory, FileText, FlaskConical, Globe, HardHat, Leaf, ListChecks, type LucideIcon } from "lucide-react";
+import { certifications, extraServices, industries, industryHref, labZones, ringServices, serviceHref, services } from "@/lib/content";
 import { btnOutline, btnPrimary, chip, h2, padX, Tbc, textLink } from "../ui";
 import { ProjectGrid } from "../project-grid";
 import { ActiveServiceCard, AssistantChips, CalibrationReadout, QuickQuoteFields, Testimonials, VerifyCertificateForm } from "./islands";
@@ -43,19 +44,21 @@ export function Hero() {
               Our Services
             </a>
           </div>
-          <div className="mt-3 grid grid-cols-3 border-t border-ink">
-            {heroFacts.map((f, i) => (
-              <div
-                key={f.label}
-                className={`flex flex-col gap-1 pt-3.5 ${i === 0 ? "pe-4" : i === heroFacts.length - 1 ? "ps-4" : "px-4"} ${i > 0 ? "border-s border-grey-200" : ""} max-sm:px-2.5 max-sm:first:ps-0`}
-              >
-                <span className="font-mono text-[13px] font-semibold max-sm:text-[12px]">
-                  {f.value}
-                  {f.needsConfirmation && <Tbc />}
-                </span>
-                <span className="text-[13px] text-grey-600 max-sm:text-[12px]">{f.label}</span>
-              </div>
-            ))}
+          <div className="mt-3 flex flex-col gap-3.5 border-t border-ink pt-3.5">
+            <ul className="m-0 grid list-none grid-cols-3 gap-4 p-0 max-sm:gap-2.5">
+              {ringServices.slice(0, 3).map((s) => (
+                <li key={s.slug}>
+                  <Link href={serviceHref(s)} className="flex flex-col gap-1.5 text-sm leading-[1.3] font-semibold text-ink no-underline hover:text-green-700 max-sm:text-[13px]">
+                    <s.icon className="size-5 text-green-700" />
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 flex flex-wrap items-center gap-2 text-[13px] text-grey-600">
+              Accreditation:
+              <span className="rounded-[2px] bg-amber px-1.5 py-0.5 font-mono text-[11.5px] font-semibold text-ink">To be confirmed</span>
+            </p>
           </div>
         </div>
         <div className="flex flex-[1_1_420px] justify-center story:hidden">
@@ -83,7 +86,10 @@ export function Services() {
               </h2>
               <ActiveServiceCard />
               <div className="flex flex-col gap-2 docked:hidden">
-                <div className="label-mono">ALSO AVAILABLE</div>
+                <div className="label-mono">
+                  ALSO AVAILABLE
+                  <Tbc />
+                </div>
                 <ExtraServiceChips />
               </div>
             </div>
@@ -91,7 +97,10 @@ export function Services() {
         </div>
       </div>
       <div className={`mx-auto hidden w-full max-w-[640px] flex-col gap-2 pt-4 pb-16 docked:flex ${padX}`}>
-        <div className="label-mono">ALSO AVAILABLE</div>
+        <div className="label-mono">
+          ALSO AVAILABLE
+          <Tbc />
+        </div>
         <ExtraServiceChips />
       </div>
       <div className={`mx-auto flex max-w-[1280px] flex-col gap-7 py-18 story:hidden ${padX}`}>
@@ -106,7 +115,10 @@ export function Services() {
                 </span>
                 <span className="font-mono text-xs font-medium text-grey-600">{s.num}</span>
               </div>
-              <div className="display-92 text-xl leading-[1.15] font-bold">{s.title}</div>
+              <div className="display-92 text-xl leading-[1.15] font-bold">
+                {s.title}
+                {!s.ring && <Tbc />}
+              </div>
               <div className="text-[14.5px] leading-normal text-grey-700">{s.description}</div>
             </Link>
           ))}
@@ -227,20 +239,20 @@ export function Calibration() {
 
 export function Certifications() {
   return (
-    <section id="certifications" data-screen-label="05 Certifications" data-surface="inverse" className={`relative z-1 bg-ink py-30 text-white docked:z-30 docked:py-20 ${padX}`}>
+    <section id="certifications" data-screen-label="05 Certifications" className={`relative z-1 border-y border-green-200 bg-green-50 py-30 docked:z-30 docked:py-20 ${padX}`}>
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div className="flex max-w-[640px] flex-col gap-[18px]">
-            <div className="eyebrow text-green-500">05 · Certifications &amp; accreditations</div>
+            <div className="eyebrow">05 · Certifications &amp; accreditations</div>
             <h2 className="display m-0 text-[clamp(32px,3.6vw,52px)] leading-[1.02] font-extrabold tracking-[-.01em]">Aligned with ISO, SASO, GAC and ASTM standards.</h2>
-            <p className="m-0 text-[16.5px] leading-[1.6] text-grey-300">
+            <p className="m-0 text-[16.5px] leading-[1.6] text-grey-700">
               The certification names below are placeholders. SAFETAG will confirm each accreditation body, scope and certificate reference before launch.
             </p>
           </div>
           <VerifyCertificateForm />
         </div>
         <CertificationGrid />
-        <Link href="/certifications" className="flex items-center gap-1.5 self-start text-[15px] font-semibold text-green-500 no-underline hover:text-white">
+        <Link href="/certifications" className="flex items-center gap-1.5 self-start text-[15px] font-semibold text-green-700 no-underline hover:text-ink">
           Accreditation scope and documents
           <ArrowRight className="size-[15px]" />
         </Link>
@@ -249,21 +261,32 @@ export function Certifications() {
   );
 }
 
+// Neutral icons for the subject each entry covers. Never an official mark: those need the body's permission.
+const CERTIFICATION_ICONS: [match: RegExp, icon: LucideIcon][] = [
+  [/17025/, FlaskConical],
+  [/9001/, ListChecks],
+  [/45001/, HardHat],
+  [/14001/, Leaf],
+  [/SASO|GAC/, Globe],
+  [/Aramco/, Factory],
+];
+const certificationIcon = (name: string) => CERTIFICATION_ICONS.find(([match]) => match.test(name))?.[1] ?? FileText;
+
 export function CertificationGrid() {
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-3">
       {certifications.map((c) => (
-        <div key={c.name} className="flex flex-col gap-3.5 rounded-md border border-grey-700 bg-grey-900 p-[22px]">
+        <div key={c.name} className="flex flex-col gap-3.5 rounded-md border border-grey-200 bg-white p-[22px]">
           <div className="flex items-center gap-3.5">
-            <div className="flex size-14 flex-none items-center justify-center rounded border border-grey-700 bg-[repeating-linear-gradient(135deg,#151A19_0_6px,#222827_6px_12px)] font-mono text-[9px] text-grey-400">
-              LOGO
+            <div className="flex size-14 flex-none items-center justify-center rounded border border-green-200 bg-green-50">
+              {createElement(certificationIcon(c.name), { className: "size-7 text-green-700", strokeWidth: 1.5 })}
             </div>
             <div className="flex flex-col gap-1">
               <div className="display-92 text-lg leading-[1.2] font-bold">{c.name}</div>
-              <div className="text-[13.5px] leading-[1.4] text-grey-300">{c.description}</div>
+              <div className="text-[13.5px] leading-[1.4] text-grey-700">{c.description}</div>
             </div>
           </div>
-          <div className="flex items-center justify-between border-t border-grey-700 pt-3 font-mono text-[11.5px] text-grey-300">
+          <div className="flex items-center justify-between gap-3 border-t border-grey-200 pt-3 font-mono text-[11.5px] text-grey-600">
             <span>Body · scope · reference</span>
             <span className="rounded-[2px] bg-amber px-1.5 py-0.5 font-semibold text-ink">TBC</span>
           </div>
@@ -320,8 +343,7 @@ export function AssistantQuote() {
         <div data-surface="inverse" className="flex flex-col gap-5 rounded-md bg-ink p-[clamp(24px,3vw,40px)] text-white">
           <div className="eyebrow text-green-500">Request a quote</div>
           <h2 className="display m-0 text-[clamp(28px,2.8vw,40px)] leading-[1.05] font-extrabold text-balance">
-            A formal quotation, usually within one working day.
-            <Tbc className="ms-1.5! px-1! align-top text-[9px]!" />
+            A formal quotation, prepared by an engineer.
           </h2>
           <QuickQuoteFields />
           <div className="text-[13px] text-grey-300">Six short steps: contact, company, service, location, requirement, documents.</div>

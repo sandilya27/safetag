@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import { companyLinks, contact, serviceHref, services } from "@/lib/content";
 import { Logo } from "./logo";
+import { Tbc } from "./ui";
 
 // Social profile URLs to be supplied by SAFETAG.
 const socials = [
@@ -23,6 +24,14 @@ export function SiteFooter() {
             <p className="m-0 max-w-[380px] text-[15px] leading-[1.6] text-grey-300">
               Independent calibration, testing and third-party inspection services across the Kingdom of Saudi Arabia.
             </p>
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[14.5px] font-medium">
+              {["Approved calibration body", "Approved inspection body"].map((t) => (
+                <li key={t}>
+                  {t}
+                  <Tbc />
+                </li>
+              ))}
+            </ul>
             <div className="flex flex-col gap-2 font-mono text-[15px]">
               <a href={contact.phoneHref} className="text-white no-underline hover:text-green-500">
                 {contact.phone}

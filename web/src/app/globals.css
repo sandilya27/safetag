@@ -238,6 +238,12 @@
   background-size: 40px 40px;
 }
 
+/* Homepage story background: centring marks, as on an instrument reticle. Shared by the page and the docked band. */
+@utility reticle-paper {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 23v10M23 28h10' stroke='%23a9e7c0' stroke-opacity='.7'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23dadfdd'/%3E%3Ccircle cx='56' cy='0' r='1.5' fill='%23dadfdd'/%3E%3Ccircle cx='0' cy='56' r='1.5' fill='%23dadfdd'/%3E%3Ccircle cx='56' cy='56' r='1.5' fill='%23dadfdd'/%3E%3C/svg%3E");
+}
+
 /* Kunna, the assistant mascot (components/kunna.tsx). The body pivots from its base. */
 .kunna {
   overflow: visible;

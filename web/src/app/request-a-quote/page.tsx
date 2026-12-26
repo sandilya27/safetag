@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { Clock, FileCheck2, Phone } from "lucide-react";
+import { FileCheck2, Phone, UserCheck } from "lucide-react";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { PageHead } from "@/components/page-head";
-import { container, padX, Tbc } from "@/components/ui";
+import { container, padX } from "@/components/ui";
 import { contact } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -27,12 +27,9 @@ export default function RequestQuotePage() {
           <aside className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--header)+40px)] lg:self-start">
             <ul className="m-0 flex list-none flex-col gap-5 p-0">
               <li className="flex gap-4">
-                <Clock className="size-6 flex-none text-green-700" />
+                <UserCheck className="size-6 flex-none text-green-700" />
                 <span className="flex flex-col gap-1">
-                  <span className="font-semibold">
-                    Usually within one working day
-                    <Tbc />
-                  </span>
+                  <span className="font-semibold">Reviewed by an engineer</span>
                   <span className="text-[14.5px] leading-normal text-grey-700">Large or multi-site scopes may need a short call first.</span>
                 </span>
               </li>

@@ -60,7 +60,7 @@ export function ContactForm() {
     email: isEmail(v.email ?? "") ? undefined : "Enter an email address like name@company.com.",
     message: (v.message ?? "").trim().length >= 10 ? undefined : "Write a short message so we know how to help.",
   }));
-  if (f.done) return <Sent title="Message sent." body="Thank you. The right person will reply by email, usually within one working day." reference={f.done} />;
+  if (f.done) return <Sent title="Message sent." body="Thank you. The right person will reply by email." reference={f.done} />;
   return (
     <form onSubmit={f.onSubmit()} noValidate className="relative flex flex-col gap-5">
       <Honeypot />
@@ -71,7 +71,7 @@ export function ContactForm() {
         <TextField label="Phone" name="phone" type="tel" optional autoComplete="tel" />
       </div>
       <SelectField label="Topic" name="topic" defaultValue="General enquiry">
-        {["General enquiry", "Existing job or certificate", "Supplier or partnership", "Media"].map((t) => (
+        {["General enquiry", "Existing job or certificate", "Supplier or partnership", "Media", "Complaint"].map((t) => (
           <option key={t}>{t}</option>
         ))}
       </SelectField>

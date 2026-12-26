@@ -185,7 +185,7 @@ export function StoryStage() {
           "[--ring-x:28%] [--callout-x:25%] [--callout-w:calc(var(--ow)*0.62)] [--callout-dy:0px]",
           "pinned:sticky pinned:top-0 pinned:z-0 pinned:-mb-[100vh] pinned:block pinned:h-screen",
           // Docked band: sits in flow under the fixed header, so it never moves; sections scroll under it.
-          "docked:grid-paper docked:sticky docked:top-(--header) docked:z-20 docked:mt-(--header) docked:block docked:h-(--band) docked:border-b docked:border-grey-200",
+          "docked:reticle-paper docked:sticky docked:top-(--header) docked:z-20 docked:mt-(--header) docked:block docked:h-(--band) docked:border-b docked:border-grey-200",
           "docked:[--ow:min(88vw,calc(var(--band)*2.1),640px)] docked:[--s:min(calc(var(--band)-56px),86vw)] docked:[--item:44px]",
           "docked:[--ring-x:50%] docked:[--callout-x:50%] docked:[--callout-w:calc(var(--ow)*0.78)] docked:[--callout-dy:calc(var(--band)*-0.08)]",
         ].join(" ")}

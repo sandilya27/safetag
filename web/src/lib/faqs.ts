@@ -8,7 +8,7 @@ export const faqTopics: FaqTopic[] = ["Quotes & bookings", "Calibration", "Testi
 
 export const faqs: Faq[] = [
   { topic: "Quotes & bookings", q: "How do I request a quotation?", a: "Use the Request a Quote form and tell us the service, the equipment and where the work will take place. You can attach drawings, instrument lists or specifications. An engineer reviews every request." },
-  { topic: "Quotes & bookings", q: "How quickly will I receive a quotation?", a: "Most quotations are issued within one working day. Large or multi-site scopes may need a short call to confirm details first.", needsConfirmation: true },
+  { topic: "Quotes & bookings", q: "How quickly will I receive a quotation?", a: "An engineer reviews every request and replies with a formal quotation. Large or multi-site scopes may need a short call to confirm details first.", needsConfirmation: true },
   { topic: "Quotes & bookings", q: "Do you work outside the Eastern Province?", a: "Yes. Field teams mobilise to sites across the Kingdom of Saudi Arabia. Tell us the location in your request and we will confirm logistics in the quotation.", needsConfirmation: true },
   { topic: "Quotes & bookings", q: "Can you support a planned shutdown or turnaround?", a: "Yes. Share your shutdown window and scope as early as possible so we can plan crews, equipment and certificates around it.", serviceSlug: "shutdown-jobs" },
   { topic: "Calibration", q: "Can you calibrate instruments at our site?", a: "Many instruments can be calibrated on site with portable reference standards. Some ranges and accuracies need laboratory conditions; we will advise which applies to your equipment.", serviceSlug: "calibration-services" },
